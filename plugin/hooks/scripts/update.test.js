@@ -144,6 +144,12 @@ try {
   r = exec(C, ['--apply']);
   assert.ok(!r.calls.some((c) => /plugin update/.test(c)) && r.calls.some((c) => /new-brain/.test(c)) && !/restart/.test(r.text), r.text);
 
+  // plugin behind, schemas equal -> the brain line says "templates refresh", never "schema 2.1 → 2.1"
+  const D = world('d', { installed: '0.35.1', latest: '0.36.0', schema: { latest: '2.1', brains: '2.1' } });
+  D.addBrain('same', {}); D.save();
+  r = exec(D, ['--check']);
+  assert.ok(/same[^\n]*templates refresh/.test(r.text) && !/schema 2\.1 → 2\.1/.test(r.text), 'equal schemas read as a templates refresh: ' + r.text);
+
   console.log('update.test.js: ok');
 } finally {
   fs.rmSync(ROOT, { recursive: true, force: true });

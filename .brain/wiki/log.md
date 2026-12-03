@@ -144,3 +144,6 @@ Built `update.js` (+ `update.test.js`), the `update` skill, router rule (red fir
 
 ## [2026-11-24] review | brain-update → 0.36.0 done
 Reviewed on Opus (builder Sonnet): all 9 ACs met; [[brain-update-review]]. Fixed in review, test-first: active brains were always skipped (hook-written `sessions/` counted as uncommitted work) → only the files the refresh overwrites count (ADR [[update-skips-only-rewritten-files]], proposed); 11 dead registry entries collapse into one line and are pruned on `--apply`; "update the brain's index" no longer routes to `update`. Selftest 726.
+
+## [2026-12-04] build | update.js — "templates refresh" line
+Cosmetic P2 from [[brain-update-review]]: when only the plugin moved, a brain line read `schema 2.1 → 2.1`; it now reads `templates refresh`. Red-first case in `update.test.js`; selftest green. Not yet released. Main CI "failure" of 2026-11-23 was a cancelled macOS runner (capacity), re-run.

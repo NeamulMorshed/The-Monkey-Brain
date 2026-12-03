@@ -135,7 +135,10 @@ function render(p) {
   const L = [p.behind ? `plugin ${p.installed.version} → ${p.latest}` : `plugin ${p.installed.version} is current`];
   if (p.refresh.length) {
     L.push(`brains to refresh (${p.refresh.length}):`);
-    for (const b of p.refresh) L.push(`  - ${b.name} (${b.root}) schema ${b.schema} → ${p.latestSchema}`);
+    for (const b of p.refresh) {
+      const what = b.schema === p.latestSchema ? 'templates refresh' : `schema ${b.schema} → ${p.latestSchema}`;
+      L.push(`  - ${b.name} (${b.root}) ${what}`);
+    }
   }
   if (p.skipped.length) {
     L.push(`skipped (${p.skipped.length}):`);
