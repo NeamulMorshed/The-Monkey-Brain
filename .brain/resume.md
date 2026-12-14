@@ -7,8 +7,8 @@ updated: 2026-11-24 14:10
 ## Where we left off
 2026-11-24 — `/brain:update` (spec [[brain-update]]) is built, reviewed on Opus ([[brain-update-review]],
 2 P1 + 1 P2 fixed) and closed; 0.36.0 is on main (`7369b40`), CI green on all 6 jobs, selftest 726 —
-released as `v0.36.0` (2026-11-24); **`--apply` deferred by the curator, never run live.** Earlier this session: `brain-all`
-0.15.1 after catalog drift (released `brain-all-v0.15.1`). History: [[log]].
+released as `v0.36.0` (2026-11-24); **`--apply` deferred by the curator, never run live.** 2026-12-15: `brain-all` 0.15.2 after
+catalog drift (`convex` dropped; issue #4). History: [[log]].
 
 ## Next steps
 - [x] GitHub MCP authenticates again (`get_me` OK, 2026-11-23).

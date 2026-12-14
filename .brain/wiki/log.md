@@ -147,3 +147,6 @@ Reviewed on Opus (builder Sonnet): all 9 ACs met; [[brain-update-review]]. Fixed
 
 ## [2026-12-04] build | update.js — "templates refresh" line
 Cosmetic P2 from [[brain-update-review]]: when only the plugin moved, a brain line read `schema 2.1 → 2.1`; it now reads `templates refresh`. Red-first case in `update.test.js`; selftest green. Not yet released. Main CI "failure" of 2026-11-23 was a cancelled macOS runner (capacity), re-run.
+
+## [2026-12-15] session | bundle-drift red again → brain-all 0.15.2
+`bundle-drift` red since 2026-12-07 (issue #4): the catalog dropped `convex`. Regenerated `brain-all` to 314/314 from the live catalog, bumped to 0.15.2 (both manifests + CHANGELOG). The red `selftest` run 47179955240 was infra only — the macOS/Node 22 job was never acquired by a runner; the other 5 jobs passed. Selftest green locally.

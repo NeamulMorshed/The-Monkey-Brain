@@ -1,5 +1,10 @@
 # Changelog — brain plugin
 
+## brain-all 0.15.2 — 2026-12-15 (catalog drift)
+
+- **brain-all loads again** — the official catalog dropped `convex` (bundle unloadable).
+  Regenerated to 314/314 from the live catalog; `bundle-drift` had been red since 2026-12-07 (issue #4).
+
 ## 0.36.0 — 2026-11-24 (one-command update)
 
 Spec `specs/brain-update.md`. `/brain:update` brings the plugin and every brain on the machine up to date after one yes.
